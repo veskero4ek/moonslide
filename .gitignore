@@ -1,0 +1,10 @@
+.build/
+build/
+dist/
+__pycache__/
+*.py[cod]
+/config/*.json
+*.log
+.env
+.env.*
+!.env.example

@@ -1,0 +1,10 @@
+# MoonSlide Monitor third-party components
+
+- **PresentMon 2.6.0** is Intel's console application under the MIT license. Its original license is included in `libs/presentmon/LICENSE.txt`. [Source for this release](https://github.com/GameTechDev/PresentMon/tree/v2.6.0)
+- **LibreHardwareMonitor 0.9.6** ships from the upstream release without modifications to the DLLs. Its primary terms are MPL 2.0 and upstream lists additional third-party obligations. The applicable source is publicly available at the release tag. [Source and notices](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/tree/v0.9.6)
+- **PawnIO 2.2.0** is the original Authenticode-signed publisher installer. It is not modified and runs separately after consent. [Official installer](https://github.com/namazso/PawnIO.Setup/releases/tag/2.2.0) · [Driver source and licensing](https://github.com/namazso/PawnIO/tree/2.2.0)
+- **Microsoft .NET Framework 4.8** ships as Microsoft's unmodified offline redistributable. Windows 10 and 11 installations that already have 4.8 or later use the installed framework. [Microsoft redistribution guidance](https://learn.microsoft.com/en-us/dotnet/framework/install/guide-for-developers)
+- **Microsoft Visual C++ runtime DLLs** are shipped app-local with the CPython distribution used to build the executable. No system-wide VC++ installation is requested.
+- **CPython, Python.NET, CLR Loader, CustomTkinter, psutil and Python dependencies** retain the license files from their distributions. CPython's license is bundled separately. Python distribution metadata is installed in the application folder alongside the runtime files.
+- **PyInstaller** provides the bootloader with its distribution exception. [PyInstaller license](https://pyinstaller.org/en/stable/license.html)
+- **Pillow 13.0.0** decodes and displays user-selected backgrounds. The wheel's license and third-party notices are included with its distribution metadata. [Pillow release](https://pypi.org/project/pillow/13.0.0/)
