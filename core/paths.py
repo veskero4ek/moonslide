@@ -5,7 +5,7 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 BUNDLE_ROOT = Path(getattr(sys, "_MEIPASS", PROJECT_ROOT))
-APP_ICON = BUNDLE_ROOT / "assets" / "monitor.ico"
+APP_ICON = BUNDLE_ROOT / "assets" / "Moonslidemonitor.ico"
 
 
 def profile_root():

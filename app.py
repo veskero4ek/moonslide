@@ -1,4 +1,7 @@
 import sys
+import webbrowser
+
+from core.version import VERSION
 
 from ui.localized import ctk, refresh_language, tk
 from core.i18n import LANGUAGES, Literal, language, set_language, system_language, tr
@@ -307,6 +310,7 @@ class MoonSlide(ctk.CTk):
         controls = ctk.CTkFrame(sidebar, fg_color="transparent")
         controls.grid(row=bottom + 2, column=0, sticky="ew", padx=12, pady=(0, 12))
         controls.grid_columnconfigure(0, weight=1)
+        controls.grid_columnconfigure(1, weight=1)
         self.pause_button = ctk.CTkButton(
             controls,
             text="Pause",
@@ -338,9 +342,19 @@ class MoonSlide(ctk.CTk):
         )
         self.nav_buttons["Settings"].grid(row=0, column=1, sticky="e")
 
+        for column, (caption, url) in enumerate((
+            ("Telegram ↗", "https://t.me/Veskero4ek"),
+            ("MoonWalk ↗", "https://github.com/kapft/MoonWalk"),
+        )):
+            ctk.CTkButton(
+                controls, text=Literal(caption), width=0, height=28, corner_radius=8,
+                fg_color="transparent", hover_color=p["HOVER"], text_color=p["MUTED"],
+                font=("Segoe UI", 11), command=lambda link=url: webbrowser.open(link)
+            ).grid(row=1, column=column, sticky="ew", padx=(0, 6) if column == 0 else 0, pady=(5, 0))
+
         self.label(
             sidebar,
-            "v1.0.2",
+            f"v{VERSION}",
             10,
             p["MUTED"]
         ).grid(

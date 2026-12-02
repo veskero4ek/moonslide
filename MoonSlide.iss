@@ -1,6 +1,6 @@
 #define AppName "MoonSlide Monitor"
-#define AppVersion "1.0.2"
-#define InstalledIcon "{app}\_internal\assets\monitor.ico"
+#define AppVersion "1.0.3"
+#define InstalledIcon "{app}\_internal\assets\Moonslidemonitor.ico"
 #define TaskbarAppId "MoonSlide.Monitor.Desktop"
 #ifndef InstallId
 #define InstallId "MoonSlide.Monitor"
@@ -10,14 +10,16 @@
 AppId={#InstallId}
 AppName={#AppName}
 AppVersion={#AppVersion}
-VersionInfoVersion=1.0.2.0
+VersionInfoVersion={#AppVersion}.0
 DefaultDirName={localappdata}\Programs\MoonSlide
+UsePreviousAppDir=yes
+UsePreviousTasks=yes
 DefaultGroupName={#AppName}
 PrivilegesRequired=lowest
 MinVersion=10.0.17763
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
-SetupIconFile=assets\monitor.ico
+SetupIconFile=assets\Moonslidemonitor.ico
 UninstallDisplayIcon={#InstalledIcon}
 OutputDir=dist\installer
 OutputBaseFilename=MoonSlide_Setup
