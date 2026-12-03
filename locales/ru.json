@@ -1,4 +1,8 @@
 {
+  "Activity timeline": "История нагрузки",
+  "Waiting for activity data": "Ожидание данных о нагрузке",
+  "Select a metric to show its history": "Выберите показатель для отображения истории",
+  "{0} samples": "{0} замеров",
   "Workspace": "Рабочая область",
   "Sidebar": "Боковое меню",
   "Panels": "Панели",

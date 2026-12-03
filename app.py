@@ -71,6 +71,9 @@ class MoonSlide(ctk.CTk):
 
         self.build_interface()
 
+        for index, name in enumerate(("Overview", "Processes", "Gaming", "Storage", "Settings"), 1):
+            self.bind(f"<Control-Key-{index}>", lambda event, page=name: self.navigate_shortcut(event, page), add="+")
+
         self.after_idle(self.install_tray)
         self.after(1000, self.update_stats)
 
@@ -145,7 +148,8 @@ class MoonSlide(ctk.CTk):
 
             "Overview": OverviewPage(
                 self.content,
-                self.palette
+                self.palette,
+                self.show_page
             ),
 
             "Processes": ProcessesPage(
@@ -366,6 +370,11 @@ class MoonSlide(ctk.CTk):
         self.update_status()
 
     # Переключение страниц
+    def navigate_shortcut(self, event, name):
+        if self.theme_transition is None and event.widget.winfo_toplevel() is self:
+            self.show_page(name)
+            return "break"
+
     def show_page(self, name):
 
         self.current_page = name

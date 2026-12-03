@@ -15,6 +15,8 @@ from pathlib import Path
 from collections import deque
 from core.sensors import HardwareSensors
 
+HISTORY_LIMIT = 300
+
 
 def get_cpu_name():
     if os.name == "nt":
@@ -285,9 +287,9 @@ class SystemMonitor:
         )
 
         self.history = {
-            "cpu": deque(maxlen=60),
-            "gpu": deque(maxlen=60),
-            "ram": deque(maxlen=60),
+            "cpu": deque(maxlen=HISTORY_LIMIT),
+            "gpu": deque(maxlen=HISTORY_LIMIT),
+            "ram": deque(maxlen=HISTORY_LIMIT),
             "disk": deque(maxlen=60)
         }
 
@@ -487,7 +489,7 @@ class SystemMonitor:
             key = f'{index}: {card["name"]}'
 
             if key not in self.gpu_histories:
-                self.gpu_histories[key] = deque(maxlen=60)
+                self.gpu_histories[key] = deque(maxlen=HISTORY_LIMIT)
 
             self.gpu_histories[key].append(card["usage"])
 

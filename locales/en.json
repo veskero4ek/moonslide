@@ -1,4 +1,8 @@
 {
+  "Activity timeline": "Activity timeline",
+  "Waiting for activity data": "Waiting for activity data",
+  "Select a metric to show its history": "Select a metric to show its history",
+  "{0} samples": "{0} samples",
   "Workspace": "Workspace",
   "Sidebar": "Sidebar",
   "Panels": "Panels",

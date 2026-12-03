@@ -1,4 +1,8 @@
 {
+  "Activity timeline": "Historique de l’activité",
+  "Waiting for activity data": "En attente de mesures",
+  "Select a metric to show its history": "Sélectionnez une mesure pour voir son historique",
+  "{0} samples": "{0} mesures",
   "Workspace": "Espace de travail",
   "Sidebar": "Menu latéral",
   "Panels": "Panneaux",

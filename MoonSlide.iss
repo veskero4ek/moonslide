@@ -1,5 +1,5 @@
 #define AppName "MoonSlide Monitor"
-#define AppVersion "1.0.3"
+#define AppVersion "1.1.0"
 #define InstalledIcon "{app}\_internal\assets\Moonslidemonitor.ico"
 #define TaskbarAppId "MoonSlide.Monitor.Desktop"
 #ifndef InstallId

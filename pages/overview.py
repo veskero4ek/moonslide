@@ -1,6 +1,7 @@
 from core.i18n import Formatted, Literal, quantity, tr
 from ui.localized import ctk, tk
 from ui import theme
+from ui.activity_chart import ActivityChart
 
 
 def format_value(value, unit="", digits=1):
@@ -299,7 +300,7 @@ class MetricCard(ctk.CTkFrame):
         metrics, history
     ):
         self.value = value
-        self.history = list(history)
+        self.history = list(history)[-60:]
 
         self.value_label.configure(
             text=format_value(value, "%")
@@ -321,7 +322,7 @@ class MetricCard(ctk.CTkFrame):
 # Главная страница
 class OverviewPage(ctk.CTkFrame):
 
-    def __init__(self, parent, palette):
+    def __init__(self, parent, palette, navigate):
         super().__init__(
             parent,
             fg_color="transparent"
@@ -341,21 +342,37 @@ class OverviewPage(ctk.CTkFrame):
 
         self.scroll.pack(fill="both", expand=True)
 
+        header = ctk.CTkFrame(self.scroll, fg_color=palette["CARD"], corner_radius=18,
+                              border_width=1, border_color=palette["BORDER"])
+        header.pack(fill="x", padx=6, pady=(2, 12))
         self.label(
-            self.scroll,
+            header,
             "Performance overview",
             30, bold=True
-        ).pack(anchor="w")
+        ).pack(anchor="w", padx=18, pady=(12, 0))
 
         self.source = self.label(
-            self.scroll,
+            header,
             "Initializing hardware...",
             12, palette["MUTED"]
         )
 
         self.source.pack(
-            anchor="w", pady=(0, 16)
+            anchor="w", padx=18, pady=(0, 8)
         )
+
+        actions = ctk.CTkFrame(header, fg_color="transparent")
+        actions.pack(fill="x", padx=18, pady=(0, 14))
+        for column, name in enumerate(("Processes", "Gaming", "Storage")):
+            actions.grid_columnconfigure(column, weight=1, uniform="overview-actions")
+            ctk.CTkButton(actions, text=name, height=32, width=0, corner_radius=8,
+                          fg_color=palette["BUTTON"], hover_color=palette["HOVER"], text_color=palette["TEXT"],
+                          command=lambda page=name: navigate(page)).grid(
+                row=0, column=column, sticky="ew", padx=(0, 7) if column < 2 else 0
+            )
+
+        self.activity = ActivityChart(self.scroll, palette)
+        self.activity.pack(fill="x", padx=6, pady=(0, 12))
 
         # Выбор видеокарты
         self.gpu_selector = ctk.CTkOptionMenu(
@@ -652,6 +669,7 @@ class OverviewPage(ctk.CTkFrame):
 
         # RAM
         ram = data["ram"]
+        self.activity.update_samples(history["cpu"], gpu_history, history["ram"])
 
         self.ram.update_data(
             ram.percent,
